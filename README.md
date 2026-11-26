@@ -4,9 +4,9 @@ A small, static React + Vite portfolio. Project cards live in `src/data/projects
 
 ## Add a project
 
-1. Add an entry to `src/data/projects.js`. Set `writeup` to the matching Markdown filename, choose one or more tags, and use an existing `art-*` class or add a new artwork style in `src/styles.css`.
-2. Add the writeup under `src/content/projects/`. Markdown supports headings, lists, links, images, and trusted raw HTML such as iframe embeds.
-3. Put local images, Godot HTML exports, and PDFs in `public/`; refer to them from Markdown by their site path (for example `/exports/my-game/index.html` or `/papers/my-paper.pdf`). For interactive exports and PDFs, use an iframe with a descriptive `title` and provide a direct link as a fallback.
+1. Add an entry to `src/data/projects.js`. Its JSDoc describes each field and its value type. `imageFit` is `cover` (fill and crop) or `contain` (show the full image); `imageBackground` sets a color behind contained art, and `imageBackdrop: 'blur'` fills the spare area with a blurred copy. `art` picks the CSS fallback artwork when no image is supplied.
+2. Add the matching Markdown writeup under `src/content/projects/`. The grid keeps covers at 16:9 and summaries at two lines. The `preview` field adds an optional direct link next to the card.
+3. Put local images, Godot HTML exports, and PDFs under `public/media/<project-id>/`; refer to them in Markdown using their site path. Use a titled iframe with `game-frame` for a Godot export or `pdf-frame` for a PDF, plus a direct link as a fallback. Example: `<iframe src="/media/my-game/index.html" title="Play My Game" class="game-frame"></iframe>`.
 
 The project metadata and cover assets are based on the `new-start` branch. Music Memory Mayhem includes its existing project notes; add more process details to the Overworked and Maestri 2025 writeups as desired. Update the contact links and site copy in `src/App.jsx` before publishing.
 

@@ -60,6 +60,7 @@ function App() {
   const [activeTag, setActiveTag] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
   const [projectView, setProjectView] = useState('cards')
+  const [gridColumns, setGridColumns] = useState(3)
   const [theme, setTheme] = useState(readSavedTheme)
   const tags = useMemo(() => ['All', ...new Set(projects.flatMap(({ tags: itemTags }) => itemTags))], [])
   const filteredProjects = activeTag === 'All'
@@ -128,21 +129,67 @@ function App() {
                 onClick={() => setProjectView('list')}
               >☷</button>
             </div>
+            {projectView === 'cards' && (
+              <div className="column-toggle" role="group" aria-label="Number of project columns">
+                {[2, 3, 4].map((columns) => (
+                  <button
+                    key={columns}
+                    className={gridColumns === columns ? 'active' : ''}
+                    aria-label={`${columns} columns`}
+                    aria-pressed={gridColumns === columns}
+                    onClick={() => setGridColumns(columns)}
+                  >
+                    {columns}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        <div className={`project-grid${projectView === 'list' ? ' list-view' : ''}`}>
-          {filteredProjects.map((project, index) => (
-            <button className="project-card" key={project.id} onClick={() => setSelectedProject(project)}>
-              <span className={`project-art ${project.art}`}>
-                {project.image && <img className="project-image" src={project.image} alt={`${project.title} project`} />}
-              </span>
-              <span className="card-copy">
-                <span className="card-title-row"><span className="card-title">{project.title}</span><span className="card-year">{project.year}</span></span>
-                <span className="card-summary">{project.summary}</span>
-                <span className="card-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</span>
-              </span>
-            </button>
+        <div
+          className={`project-grid${projectView === 'list' ? ' list-view' : ''}`}
+          style={{ '--grid-columns': gridColumns }}
+        >
+          {filteredProjects.map((project) => (
+            <article className="project-card" key={project.id}>
+              <button className="project-card-open" onClick={() => setSelectedProject(project)}>
+                <span
+                  className={`project-art ${project.image ? '' : project.art || ''}`}
+                  style={{ '--image-background': project.imageBackground || 'transparent' }}
+                >
+                  {project.image && project.imageBackdrop === 'blur' && (
+                    <img className="project-image-backdrop" src={project.image} alt="" aria-hidden="true" />
+                  )}
+                  {project.image && (
+                    <img
+                      className={`project-image image-${project.imageFit || 'cover'}`}
+                      src={project.image}
+                      alt={`${project.title} project`}
+                    />
+                  )}
+                </span>
+                <span className="card-copy">
+                  <span className="card-title-row">
+                    <span className="card-title">{project.title}</span>
+                    <span className="card-year">{project.year}</span>
+                  </span>
+                  <span className="card-summary">{project.summary}</span>
+                  <span className="card-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</span>
+                  {project.preview && (
+                    <a className="project-preview" href={project.preview} target="_blank" rel="noreferrer">
+                      Open project ↗
+                    </a>
+                  )}
+                  {project.repo && (
+                    <a className="project-preview" href={project.repo} target="_blank" rel="noreferrer">
+                      Open repository ↗
+                    </a>
+                  )}
+                  
+                </span>
+              </button>
+            </article>
           ))}
         </div>
       </section>

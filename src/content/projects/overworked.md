@@ -2,14 +2,13 @@ A Godot-based office simulator game demo.
 
 ![Overworked project logo](/media/overworked/banner.png)
 
-<!-- ![Overworked project logo](/media/overworked/logo.png) -->
 ## Try it
 
-<iframe src="https://meymeyw.itch.io/overworked-demo" title="Overworked interactive demo" loading="lazy" allow="fullscreen" class="game-frame"></iframe>
+The browser build is embedded below. If it does not load, use the direct demo link.
+
+<iframe src="/media/overworked/overwork-web-export/index.html" title="Play the Overworked Godot web export" loading="lazy" allow="fullscreen" class="game-frame"></iframe>
 
 [Open the Overworked demo on itch.io](https://meymeyw.itch.io/overworked-demo).
-
-<img src="/media/overworked/logo.png" alt="Right aligned" style="float: right; margin: 0 0 15px 15px;">
 
 This is the demo for Overworked, a stressful but deceptively cosy office survival sim.
 
@@ -20,9 +19,7 @@ Your internship is ten weeks long. Survive the chaos, impress the right people, 
 
 ## Game Design Document
 
-<object data="/media/overworkeed/DH2650 - Overworked GDD.pdf" type="application/pdf" width="100%" height="700px">
-    <embed src="/media/overworked/DH2650 - Overworked GDD.pdf">
-        <p>This browser does not support PDFs. Please download the PDF to view it: <a href="/media/overworked/DH2650 - Overworked GDD.pdf">Download PDF</a>.</p>
-    </embed>
-</object>
+<iframe src="/media/overworked/DH2650%20-%20Overworked%20GDD.pdf" title="Overworked game design document PDF" loading="lazy" class="pdf-frame"></iframe>
+
+[Open or download the game design document](/media/overworked/DH2650%20-%20Overworked%20GDD.pdf).
 

@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist', '.svelte-kit/**', 'node_modules/**'] },
+  { ignores: ['dist', '.svelte-kit/**', 'node_modules/**', 'public/media/**'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
