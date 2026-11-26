@@ -1,77 +1,105 @@
+/**
+ * A supported tag can be any short, readable category label. Tags are also
+ * generated as the page's filter buttons.
+ * @typedef {string} ProjectTag
+ */
+
+/**
+ * @typedef {Object} Project
+ * @property {string} id - Stable, unique identifier used by React.
+ * @property {string} title - Project name shown on the card and in its dialog.
+ * @property {number} year - Four digit year shown beside the title.
+ * @property {string} summary - Short card description. The card shows two lines.
+ * @property {ProjectTag[]} tags - Labels shown on the card and used for filtering.
+ * @property {string} image - Site path to the card image, usually under public/media/.
+ * @property {'cover'|'contain'} [imageFit='cover'] - `cover` fills and crops; `contain` fits the full image.
+ * @property {string} [imageBackground] - CSS color behind a contained image, useful for transparent art.
+ * @property {'blur'|'none'} [imageBackdrop='none'] - For a contained image, `blur` fills the area with a blurred copy.
+ * @property {string} writeup - Markdown filename inside src/content/projects/.
+ * @property {string} [preview] - Optional direct project/demo URL. Opens in a new tab.
+ */
+
+/** @type {Project[]} */
 export const projects = [
   {
     id: 'shipwrights',
     title: 'The Shipyard (interactive exhibition)',
-    year: '2026',
-    summary: 'Construct a boat from wooden blocks and send it to sea',
-    tags: ['Game', 'Web', 'Graphics', 'Networking'],
+    year: 2026,
+    summary: 'Construct a boat from wooden blocks and send it to sea.',
+    tags: ['Simulation', 'Web', 'Graphics'],
     image: '/media/shipwrights/Shipyard.svg',
-    art: 'art-notes',
+    imageFit: 'contain',
+    imageBackground: '#d5ddbc',
     writeup: 'shipwrights.md',
-    preview: 'https://github.com/the-shipwrights/the-shipyard',
+    // preview: 'https://github.com/the-shipwrights/the-shipyard',
+    repo: 'https://github.com/the-shipwrights/the-shipyard',
   },
   {
     id: 'overworked',
     title: 'Overworked (game demo)',
-    year: '2026',
-    summary: 'Play as a fresh intern at The Company. Your days are full of the dreary tasks nobody wants to do - but someone has to. Try not to get fired, impress the manager, and collect your paycheck.',
+    year: 2026,
+    summary: 'Play as a fresh intern at The Company. Handle the dreary tasks nobody wants to do, impress the manager, and try to collect your paycheck.',
     tags: ['Game', 'Web'],
     image: '/media/overworked/logo.png',
-    art: 'art-notes',
+    imageFit: 'contain',
+    imageBackdrop: 'blur',
     writeup: 'overworked.md',
     preview: 'https://meymeyw.itch.io/overworked-demo',
+    // repo: 'https://github.com/dh2650-overworked/Overworked',
   },
   {
     id: 'dokubolaget',
     title: 'Dokubolaget (daily puzzle game)',
-    year: '2026',
-    summary: 'Pokedoku on Systembolagets api',
-    tags: ['Web'],
+    year: 2026,
+    summary: 'A daily Pokedoku-style puzzle built around Systembolaget’s product API.',
+    tags: ['Web', 'Game'],
     image: '/media/dokubolaget/Dokubolaget.svg',
-    art: 'art-notes',
+    imageFit: 'contain',
+    imageBackground: '#d5ddbc',
     writeup: 'dokubolaget.md',
     preview: 'https://dokubolaget.se/',
   },
   {
     id: 'maestri-2025',
     title: 'Maestri 2025',
-    year: '2025',
-    summary: 'An interactive map for exploring connections and chart metrics of Spotify artists using a Spotify database of global weekly top 200s spanning 20XX - 20XX',
-    tags: ['Visualization', 'Web'],
+    year: 2025,
+    summary: 'An interactive map for exploring connections and chart metrics across Spotify artists and global weekly top 200 data.',
+    tags: ['Web'],
     image: '/media/infovis/maestri-cover.png',
-    art: 'art-ground',
+    imageFit: 'cover',
     writeup: 'maestri-2025.md',
     preview: 'https://maestri-2025.github.io/',
   },
   {
     id: 'introvis',
     title: 'Introduction to Computer Graphics',
-    year: '2024',
-    summary: 'A collection of introductory computer graphic works.',
+    year: 2024,
+    summary: 'A collection of introductory computer graphics works.',
     tags: ['Graphics'],
     image: '/media/introvis/image-10.png',
-    art: 'art-worlds',
-    writeup: 'introvis.md',
+    imageFit: 'contain',
+    imageBackground: '#d5ddbc',
+    writeup: 'intro-graphics.md',
   },
   {
     id: 'music-memory-mayhem',
     title: 'Music Memory Mayhem',
-    year: '2024',
-    summary: 'The genesis of my proper web dev interest. A web game where players place songs on a timeline by release date leveraging the Spotify API.',
+    year: 2024,
+    summary: 'A web game where players use the Spotify API to place songs on a timeline by release date.',
     tags: ['Game', 'Web'],
     image: '/media/dynwebb24/mmm-cover.png',
-    art: 'art-worlds',
+    imageFit: 'cover',
     writeup: 'music-memory-mayhem.md',
     preview: 'https://dynweb-project-cbb59.web.app/',
   },
   {
     id: 'modsim',
-    title: 'Predator - prey behaviour (boids)',
-    year: '2023',
-    summary: 'Simple predator prey boid simulation in Unity. (and other works belonging to this course)',
+    title: 'Predator–prey behaviour (boids)',
+    year: 2023,
+    summary: 'A simple predator–prey boid simulation in Unity, along with other work from the course.',
     tags: ['Simulation', 'Graphics'],
     image: '/media/modsim/salmon.jpg',
-    art: 'art-worlds',
+    imageFit: 'cover',
     writeup: 'modsim.md',
     preview: 'https://www.youtube.com/watch?v=P1x8CXH9ubw',
   },

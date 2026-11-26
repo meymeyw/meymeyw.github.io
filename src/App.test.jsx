@@ -8,7 +8,7 @@ describe('personal works page', () => {
   it('shows work cards with titles, summaries, and tags', () => {
     render(<App />)
     expect(screen.getByText('Music Memory Mayhem')).toBeInTheDocument()
-    expect(screen.getByText(/players place songs on a timeline/)).toBeInTheDocument()
+    expect(screen.getByText(/use the Spotify API to place songs on a timeline/)).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Music Memory Mayhem project' })).toHaveAttribute('src', '/media/dynwebb24/mmm-cover.png')
     expect(screen.getAllByRole('button', { name: 'Web', exact: true })).toHaveLength(1)
   })
@@ -40,6 +40,34 @@ describe('personal works page', () => {
     expect(screen.getByRole('button', { name: 'List view' })).toHaveAttribute('aria-pressed', 'true')
     fireEvent.click(screen.getByRole('button', { name: 'Card view' }))
     expect(grid).not.toHaveClass('list-view')
+  })
+
+  it('changes the selected grid column count', () => {
+    render(<App />)
+    const grid = document.querySelector('.project-grid')
+    fireEvent.click(screen.getByRole('button', { name: '4 columns' }))
+    expect(grid.style.getPropertyValue('--grid-columns')).toBe('4')
+  })
+
+  it('shows an optional direct project link on the card', () => {
+    render(<App />)
+    const card = screen.getByText('Overworked (game demo)').closest('article')
+    const link = within(card).getByRole('link', { name: 'Open project ↗' })
+    expect(link).toHaveAttribute('href', 'https://meymeyw.itch.io/overworked-demo')
+    expect(link).toHaveAttribute('target', '_blank')
+  })
+
+  it('renders local Godot and PDF previews from the project Markdown', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Overworked \(game demo\)/ }))
+    expect(screen.getByTitle('Play the Overworked Godot web export')).toHaveAttribute(
+      'src',
+      '/media/overworked/overwork-web-export/index.html',
+    )
+    expect(screen.getByTitle('Overworked game design document PDF')).toHaveAttribute(
+      'src',
+      '/media/overworked/DH2650%20-%20Overworked%20GDD.pdf',
+    )
   })
 
   it('toggles and remembers the selected color theme', () => {
