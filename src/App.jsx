@@ -77,7 +77,7 @@ function App() {
         <a className="wordmark" href="#top" aria-label="Works home">MW<span>.</span></a>
         <nav className="site-nav" aria-label="Main navigation">
           <a href="#work">Work</a>
-          <a href="mailto:hello@example.com">Contact</a>
+          <a href="mailto:meya.wikner@gmail.com">Contact</a>
           <button
             className="theme-toggle"
             onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
@@ -136,8 +136,6 @@ function App() {
             <button className="project-card" key={project.id} onClick={() => setSelectedProject(project)}>
               <span className={`project-art ${project.art}`}>
                 {project.image && <img className="project-image" src={project.image} alt={`${project.title} project`} />}
-                <span className="art-label">{project.artLabel}</span>
-                <span className="art-number">{String(index + 1).padStart(2, '0')}</span>
               </span>
               <span className="card-copy">
                 <span className="card-title-row"><span className="card-title">{project.title}</span><span className="card-year">{project.year}</span></span>
@@ -149,7 +147,7 @@ function App() {
         </div>
       </section>
 
-      <footer className="site-footer"><span>Made with care, in Stockholm.</span><a href="mailto:hello@example.com">Say hello ↗</a></footer>
+      <footer className="site-footer"><span>Made with care, in Stockholm.</span><a href="mailto:meya.wikner@gmail.com">Say hello ↗</a></footer>
       <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
     </main>
   )
