@@ -1,4 +1,6 @@
-Maestri 2025 is an interactive visualization for exploring connections between Spotify artists.
+Maestri 2025 is an interactive visualization exploring top tracks and charts, using the Spotify API and Genius data.
+
+![Kitten with genius headphones pouncing on Spotify logo on green grass](/media/infovis/maestri-cat.gif)
 
 ## Explore
 
