@@ -1,14 +1,16 @@
 Music Memory Mayhem is a web game where players place songs on a timeline by release date.
 
+<!-- > **Add project context:** Name the course or team, your role, and the intended audience. -->
+
 ## The challenge
 
 We wanted to make it easier for people to compare when songs were released.
 
-![The opening screen of Music Memory Mayhem](/media/dynwebb24/mmm-cover.png)
+![The opening screen of Music Memory Mayhem](/public/media/dynwebb24/mmm-cover.png)
 
 ## What I made
 
-The main interaction is a timeline where players place songs in release order.
+The main interaction is a timeline where players place songs in release order. For the overall page behaviour we worked on a per feature basis rather than a per view. Notably we didn't use a modern UI library so the styling is very early 2000s since they're made from scratch.
 
 ## The result
 
@@ -19,3 +21,7 @@ The main interaction is a timeline where players place songs in release order.
 <iframe src="https://dynweb-project-cbb59.web.app/" title="Music Memory Mayhem interactive prototype" loading="lazy" allow="fullscreen" class="game-frame"></iframe>
 
 [Open the Music Memory Mayhem prototype](https://dynweb-project-cbb59.web.app/).
+
+<!-- ## Reflection
+
+> **Add a reflection:** What did testing teach you about making release dates intuitive and fun to compare? -->

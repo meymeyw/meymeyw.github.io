@@ -15,10 +15,11 @@ describe('personal works page', () => {
 
   it('filters projects by category', () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'Visualization', exact: true }))
-    expect(screen.getByText('Maestri 2025')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Simulation', exact: true }))
+    expect(screen.getByText('The Shipyard (interactive exhibition)')).toBeInTheDocument()
+    expect(screen.getByText('Predator-prey behaviour (boids)')).toBeInTheDocument()
     expect(screen.queryByText('Music Memory Mayhem')).not.toBeInTheDocument()
-    expect(screen.getByText('Selected work')).toHaveTextContent('01')
+    expect(screen.getByText('Selected work')).toHaveTextContent('02')
   })
 
   it('opens a project writeup and closes it with the close button', () => {
@@ -42,11 +43,11 @@ describe('personal works page', () => {
     expect(grid).not.toHaveClass('list-view')
   })
 
-  it('changes the selected grid column count', () => {
+  it('uses an auto-fitting responsive grid with a four-card maximum', () => {
     render(<App />)
     const grid = document.querySelector('.project-grid')
-    fireEvent.click(screen.getByRole('button', { name: '4 columns' }))
-    expect(grid.style.getPropertyValue('--grid-columns')).toBe('4')
+    expect(getComputedStyle(grid).gridTemplateColumns).toContain('auto-fit')
+    expect(getComputedStyle(grid).gridTemplateColumns).toContain('250px')
   })
 
   it('shows an optional direct project link on the card', () => {
@@ -66,7 +67,11 @@ describe('personal works page', () => {
     )
     expect(screen.getByTitle('Overworked game design document PDF')).toHaveAttribute(
       'src',
-      '/media/overworked/DH2650%20-%20Overworked%20GDD.pdf',
+      '/media/overworked/overworked-gdd.pdf',
+    )
+    expect(screen.getByRole('img', { name: 'Overworked project logo' })).toHaveAttribute(
+      'src',
+      '/media/overworked/banner.png',
     )
   })
 
