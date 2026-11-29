@@ -17,26 +17,37 @@
  * @property {'blur'|'none'} [imageBackdrop='none'] - For a contained image, `blur` fills the area with a blurred copy.
  * @property {string} writeup - Markdown filename inside src/content/projects/.
  * @property {string} [preview] - Optional direct project/demo URL. Opens in a new tab.
+ * @property {string} [repo] - Optional source repository URL. Opens in a new tab.
  */
 
 /** @type {Project[]} */
 export const projects = [
   {
     id: 'shipwrights',
-    title: 'The Shipyard (interactive exhibition)',
+    title: 'The Shipyard',
     year: 2026,
     summary: 'Construct a boat from wooden blocks and send it to sea.',
     tags: ['Simulation', 'Web', 'Graphics'],
-    image: '/media/shipwrights/Shipyard.svg',
-    imageFit: 'contain',
-    imageBackground: '#d5ddbc',
+    image: '/media/shipwrights/skeppsvarvet-banner.svg',
+    imageFit: 'cover',
     writeup: 'shipwrights.md',
     // preview: 'https://github.com/the-shipwrights/the-shipyard',
     repo: 'https://github.com/the-shipwrights/the-shipyard',
   },
   {
+    id: 'introvis',
+    title: 'Mixed course work',
+    year: "2024-26",
+    summary: 'A collection of introductory computer graphics works.',
+    tags: ['Graphics', 'Simulation'],
+    image: '/media/introvis/box.png',
+    imageFit: 'contain',
+    imageBackdrop: 'blur',
+    writeup: 'intro-graphics.md',
+  },
+  {
     id: 'overworked',
-    title: 'Overworked (game demo)',
+    title: 'Overworked',
     year: 2026,
     summary: 'Play as a fresh intern at The Company. Handle the dreary tasks nobody wants to do, impress the manager, and try to collect your paycheck.',
     tags: ['Game', 'Web'],
@@ -49,13 +60,13 @@ export const projects = [
   },
   {
     id: 'dokubolaget',
-    title: 'Dokubolaget (daily puzzle game)',
+    title: 'Dokubolaget',
     year: 2026,
-    summary: 'A daily Pokedoku-style puzzle built around Systembolaget’s product API.',
+    summary: "A daily Pokedoku-style puzzle built around Systembolaget's product API.",
     tags: ['Web', 'Game'],
     image: '/media/dokubolaget/Dokubolaget.svg',
     imageFit: 'contain',
-    imageBackground: '#d5ddbc',
+    imageBackground: '#F1E9D2',
     writeup: 'dokubolaget.md',
     preview: 'https://dokubolaget.se/',
   },
@@ -66,20 +77,10 @@ export const projects = [
     summary: 'An interactive map for exploring connections and chart metrics across Spotify artists and global weekly top 200 data.',
     tags: ['Web'],
     image: '/media/infovis/maestri-cover.png',
-    imageFit: 'cover',
+    imageFit: 'contain',
+    imageBackdrop: 'blur',
     writeup: 'maestri-2025.md',
     preview: 'https://maestri-2025.github.io/',
-  },
-  {
-    id: 'introvis',
-    title: 'Introduction to Computer Graphics',
-    year: 2024,
-    summary: 'A collection of introductory computer graphics works.',
-    tags: ['Graphics'],
-    image: '/media/introvis/image-10.png',
-    imageFit: 'contain',
-    imageBackground: '#d5ddbc',
-    writeup: 'intro-graphics.md',
   },
   {
     id: 'music-memory-mayhem',
@@ -94,13 +95,13 @@ export const projects = [
   },
   {
     id: 'modsim',
-    title: 'Predator–prey behaviour (boids)',
+    title: 'Predator-prey behaviour',
     year: 2023,
-    summary: 'A simple predator–prey boid simulation in Unity, along with other work from the course.',
+    summary: 'A simple predator-prey boid simulation in Unity, along with other work from the course.',
     tags: ['Simulation', 'Graphics'],
-    image: '/media/modsim/salmon.jpg',
+    image: '/media/modsim/fish-2d.gif',
     imageFit: 'cover',
     writeup: 'modsim.md',
-    preview: 'https://www.youtube.com/watch?v=P1x8CXH9ubw',
+    // preview: 'https://www.youtube.com/watch?v=P1x8CXH9ubw',
   },
 ]

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import ReactMarkdown from 'react-markdown'
+import ReactMarkdown, { defaultUrlTransform } from 'react-markdown'
 import rehypeRaw from 'rehype-raw'
 import { projects } from './data/projects.js'
 import './styles.css'
@@ -9,6 +9,11 @@ const writeups = import.meta.glob('./content/projects/*.md', {
   query: '?raw',
   import: 'default',
 })
+
+function transformMarkdownUrl(url) {
+  const webUrl = url.startsWith('/public/') ? url.slice('/public'.length) : url
+  return defaultUrlTransform(webUrl)
+}
 
 function readSavedTheme() {
   const saved = localStorage.getItem('works-theme')
@@ -48,7 +53,12 @@ function ProjectDialog({ project, onClose }) {
             <button className="icon-button close-button" onClick={onClose} aria-label="Close project details">×</button>
           </header>
           <div className="markdown-body">
-            <ReactMarkdown rehypePlugins={[rehypeRaw]}>{markdown || 'Writeup coming soon.'}</ReactMarkdown>
+            <ReactMarkdown
+              rehypePlugins={[rehypeRaw]}
+              urlTransform={transformMarkdownUrl}
+            >
+              {markdown || 'Writeup coming soon.'}
+            </ReactMarkdown>
           </div>
         </article>
       )}
@@ -60,7 +70,6 @@ function App() {
   const [activeTag, setActiveTag] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
   const [projectView, setProjectView] = useState('cards')
-  const [gridColumns, setGridColumns] = useState(3)
   const [theme, setTheme] = useState(readSavedTheme)
   const tags = useMemo(() => ['All', ...new Set(projects.flatMap(({ tags: itemTags }) => itemTags))], [])
   const filteredProjects = activeTag === 'All'
@@ -92,7 +101,7 @@ function App() {
 
       <section className="intro" id="top">
         <p className="eyebrow">Selected work · 2020—2025</p>
-        <h1>A collection of things<br />made with <span>curiosity.</span></h1>
+        <h1>A collection of things made with <span>curiosity.</span></h1>
         <p className="intro-copy">A few projects, experiments, and ideas brought to life across code and design.</p>
       </section>
 
@@ -129,28 +138,10 @@ function App() {
                 onClick={() => setProjectView('list')}
               >☷</button>
             </div>
-            {projectView === 'cards' && (
-              <div className="column-toggle" role="group" aria-label="Number of project columns">
-                {[2, 3, 4].map((columns) => (
-                  <button
-                    key={columns}
-                    className={gridColumns === columns ? 'active' : ''}
-                    aria-label={`${columns} columns`}
-                    aria-pressed={gridColumns === columns}
-                    onClick={() => setGridColumns(columns)}
-                  >
-                    {columns}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         </div>
 
-        <div
-          className={`project-grid${projectView === 'list' ? ' list-view' : ''}`}
-          style={{ '--grid-columns': gridColumns }}
-        >
+        <div className={`project-grid${projectView === 'list' ? ' list-view' : ''}`}>
           {filteredProjects.map((project) => (
             <article className="project-card" key={project.id}>
               <button className="project-card-open" onClick={() => setSelectedProject(project)}>
@@ -175,7 +166,6 @@ function App() {
                     <span className="card-year">{project.year}</span>
                   </span>
                   <span className="card-summary">{project.summary}</span>
-                  <span className="card-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</span>
                   {project.preview && (
                     <a className="project-preview" href={project.preview} target="_blank" rel="noreferrer">
                       Open project ↗
@@ -186,9 +176,10 @@ function App() {
                       Open repository ↗
                     </a>
                   )}
-                  
+                  <span className="card-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</span>
                 </span>
               </button>
+              
             </article>
           ))}
         </div>
