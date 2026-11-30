@@ -70,13 +70,20 @@ a[href] {
 }
 
 .wordmark {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
   font-weight: 700;
   font-size: 20px;
   letter-spacing: -0.08em;
 }
 
-.wordmark span {
-  color: var(--accent);
+.wordmark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .wordmark:hover {

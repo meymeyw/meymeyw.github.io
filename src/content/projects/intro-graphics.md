@@ -29,13 +29,13 @@ Recent run and render of the old course work:
 
 <img src="/public/media/introvis/box2.png" alt="Console output and an SDL render of a Cornell box scene from the graphics lab." width="1600" height="876">
 
-Screenshots from lab report write-up at the time:
+Screenshots from lab report write-up at the time showing camera movement implementation, bugs, final render and a starfield:
 
 <img src="/public/media/introvis/camera.png" alt="Camera rotation code beside two SDL renders of the Cornell box scene." width="1152" height="408">
 
 <img src="/public/media/introvis/interpolate.png" alt="Before-and-after interpolation code with three ray-traced scene results." width="1792" height="946">
 
-<img src="/public/media/introvis/lightsource.png" alt="Report excerpt comparing Cornell box renders with different light sources." width="1180" height="760">
+<!-- <img src="/public/media/introvis/lightsource.png" alt="Report excerpt comparing Cornell box renders with different light sources." width="1180" height="760"> -->
 
 <img src="/public/media/introvis/box.png" alt="Cornell box scene rendered with a red box, blue box, and colored walls." width="534" height="584" style="display: inline-block; width: 40%; margin: 0 10px 10px 0;">
 <img src="/public/media/introvis/starfield.gif" alt="Animated star field from the graphics lab." width="800" height="639" style="display: inline-block; width: 55%; margin: 0 10px 10px 0;">

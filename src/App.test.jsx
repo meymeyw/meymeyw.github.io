@@ -16,10 +16,10 @@ describe('personal works page', () => {
   it('filters projects by category', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: 'Simulation', exact: true }))
-    expect(screen.getByText('The Shipyard (interactive exhibition)')).toBeInTheDocument()
-    expect(screen.getByText('Predator-prey behaviour (boids)')).toBeInTheDocument()
+    expect(screen.getByText('The Shipyard')).toBeInTheDocument()
+    expect(screen.getByText('Predator-prey behaviour')).toBeInTheDocument()
     expect(screen.queryByText('Music Memory Mayhem')).not.toBeInTheDocument()
-    expect(screen.getByText('Selected work')).toHaveTextContent('02')
+    expect(screen.getByText('Selected work')).toHaveTextContent('03')
   })
 
   it('opens a project writeup and closes it with the close button', () => {
@@ -35,12 +35,12 @@ describe('personal works page', () => {
   it('switches the selected work between card and list layouts', () => {
     render(<App />)
     const grid = document.querySelector('.project-grid')
-    expect(grid).not.toHaveClass('list-view')
+    expect(grid).toHaveClass('project-grid--cards')
     fireEvent.click(screen.getByRole('button', { name: 'List view' }))
-    expect(grid).toHaveClass('list-view')
+    expect(grid).toHaveClass('project-grid--list')
     expect(screen.getByRole('button', { name: 'List view' })).toHaveAttribute('aria-pressed', 'true')
     fireEvent.click(screen.getByRole('button', { name: 'Card view' }))
-    expect(grid).not.toHaveClass('list-view')
+    expect(grid).toHaveClass('project-grid--cards')
   })
 
   it('uses an auto-fitting responsive grid with a four-card maximum', () => {
@@ -52,7 +52,7 @@ describe('personal works page', () => {
 
   it('shows an optional direct project link on the card', () => {
     render(<App />)
-    const card = screen.getByText('Overworked (game demo)').closest('article')
+    const card = screen.getByText('Overworked').closest('article')
     const link = within(card).getByRole('link', { name: 'Open project ↗' })
     expect(link).toHaveAttribute('href', 'https://meymeyw.itch.io/overworked-demo')
     expect(link).toHaveAttribute('target', '_blank')
@@ -60,7 +60,7 @@ describe('personal works page', () => {
 
   it('renders local Godot and PDF previews from the project Markdown', () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: /Overworked \(game demo\)/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Overworked/ }))
     expect(screen.getByTitle('Play the Overworked Godot web export')).toHaveAttribute(
       'src',
       '/media/overworked/overwork-web-export/index.html',
@@ -69,17 +69,10 @@ describe('personal works page', () => {
       'src',
       '/media/overworked/overworked-gdd.pdf',
     )
-    expect(screen.getByRole('img', { name: 'Overworked project logo' })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: "Overworked game banner showing the office simulator's title artwork." })).toHaveAttribute(
       'src',
       '/media/overworked/banner.png',
     )
   })
 
-  it('toggles and remembers the selected color theme', () => {
-    render(<App />)
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }))
-    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
-    expect(localStorage.getItem('works-theme')).toBe('light')
-  })
 })

@@ -104,7 +104,9 @@ function App() {
     <div className="page-shell">
       <header className="section-heading">
         <div className="section-heading-left">
-          <a className="wordmark" href="#top" aria-label="Works home">MW<span>.</span></a>
+          <a className="wordmark" href="#top" aria-label="Works home">
+            <img src="/media/MW%20logo%20light.svg" alt="" />
+          </a>
           <h2 id="work-heading">Selected work <span className="count">{String(filteredProjects.length).padStart(2, '0')}</span></h2>
         </div>
         <div className="section-tools">
