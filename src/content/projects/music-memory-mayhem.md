@@ -6,7 +6,7 @@ Music Memory Mayhem is a web game where players place songs on a timeline by rel
 
 We wanted to make it easier for people to compare when songs were released.
 
-![The opening screen of Music Memory Mayhem](/public/media/dynwebb24/mmm-cover.png)
+<img src="/public/media/dynwebb24/mmm-cover.png" alt="Opening screen of the Music Memory Mayhem game." width="2864" height="1516">
 
 ## What I made
 
