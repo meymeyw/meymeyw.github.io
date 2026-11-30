@@ -8,7 +8,7 @@
  * @typedef {Object} Project
  * @property {string} id - Stable, unique identifier used by React.
  * @property {string} title - Project name shown on the card and in its dialog.
- * @property {number} year - Four digit year shown beside the title.
+ * @property {number|string} year - Year or year range shown beside the title.
  * @property {string} summary - Short card description. The card shows two lines.
  * @property {ProjectTag[]} tags - Labels shown on the card and used for filtering.
  * @property {string} image - Site path to the card image, usually under public/media/.
@@ -16,12 +16,27 @@
  * @property {string} [imageBackground] - CSS color behind a contained image, useful for transparent art.
  * @property {'blur'|'none'} [imageBackdrop='none'] - For a contained image, `blur` fills the area with a blurred copy.
  * @property {string} writeup - Markdown filename inside src/content/projects/.
+ * @property {boolean} [ongoing=false] - Whether the project is still in progress.
  * @property {string} [preview] - Optional direct project/demo URL. Opens in a new tab.
  * @property {string} [repo] - Optional source repository URL. Opens in a new tab.
  */
 
 /** @type {Project[]} */
 export const projects = [
+  {
+    id: 'planetoids',
+    title: 'Analog Planetoid',
+    year: 2026,
+    summary: 'Terraform a planet by playing a MIDI instrument.',
+    tags: ['Simulation', 'Graphics'],
+    image: '/media/planetoids/planet.gif',
+    imageFit: 'contain',
+    imageBackdrop: 'blur',
+    ongoing: true,
+    writeup: 'planetoids.md',
+    // preview: 'https://github.com/the-shipwrights/the-shipyard',
+    repo: 'https://github.com/planetoid-belt/analog-planetoid',
+  },
   {
     id: 'shipwrights',
     title: 'The Shipyard',
@@ -43,6 +58,7 @@ export const projects = [
     image: '/media/introvis/box.png',
     imageFit: 'contain',
     imageBackdrop: 'blur',
+    ongoing: true,
     writeup: 'intro-graphics.md',
   },
   {

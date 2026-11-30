@@ -1,6 +1,6 @@
 A Godot-based office simulator game demo.
 
-![Overworked banner screenshot](/public/media/overworked/banner.png)
+<img src="/public/media/overworked/banner.png" alt="Overworked game banner showing the office simulator's title artwork." width="2614" height="1008">
 
 ## Try it
 
@@ -10,7 +10,7 @@ The browser build is embedded below. If it does not load, use the direct demo li
 
 [Open the Overworked demo on itch.io](https://meymeyw.itch.io/overworked-demo).
 
-<img src="/public/media/overworked/logo.png" alt="Overworked logo" style="float: right; margin: 0 15px 15px 0;">
+<img src="/public/media/overworked/logo.png" alt="Overworked game logo." width="256" height="256" style="float: right; margin: 0 15px 15px 0;">
 
 This is the demo for Overworked, a stressful but deceptively cosy office survival sim.
 

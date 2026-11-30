@@ -15,37 +15,37 @@ Skeppsvarvet is an interactive exhibition project made for the Advanced Graphics
 
 The early prototypes explore different block-built boat shapes and color combinations.
 
-![First boat prototype](/public/media/shipwrights/boats-v0.png)
+<img src="/public/media/shipwrights/boats-v0.png" alt="First prototype of a block-built boat." width="1190" height="798">
 
-![Later boat prototype](/public/media/shipwrights/boats-v1.png)
+<img src="/public/media/shipwrights/boats-v1.png" alt="Later prototype of a block-built boat." width="1142" height="445">
 
 The participant customizer lets visitors choose a boat variant and its colors before launch.
 
-![Participant boat customization screen](/public/media/shipwrights/customize-ui.png)
+<img src="/public/media/shipwrights/customize-ui.png" alt="Participant screen for choosing a boat variant and its colors." width="430" height="900">
 
 The backend flow connects scanning, the participant customizer, the boat database, and the simulation.
 
-![Boat scanning, persistence, customization, and simulation flow](/public/media/shipwrights/backend-struct.png)
+<img src="/public/media/shipwrights/backend-struct.png" alt="Diagram of the boat scanning, storage, customization, and simulation flow." width="728" height="585">
 
 ## Generated world
 
 The terrain tool exposes settings such as the terrain seed, sea level, and ocean depth. The shader controls the colors used across the shoreline and landscape.
 
-![Boat swimming through the generated environment](/public/media/shipwrights/boat-swimming.png)
+<img src="/public/media/shipwrights/boat-swimming.png" alt="Boat moving through the generated environment." width="899" height="310">
 
-![Terrain generation study](/public/media/shipwrights/terrain-generation.png)
+<img src="/public/media/shipwrights/terrain-generation.png" alt="Terrain generation study for the simulated shoreline." width="2202" height="882">
 
-![Terrain shader study](/public/media/shipwrights/terrain-shader.png)
+<img src="/public/media/shipwrights/terrain-shader.png" alt="Shader study showing color changes across the shoreline and landscape." width="2268" height="1412">
 
 ## Interface and collaboration
 
 The development notes show boats roaming and accelerating in the simulation.
 
-![Boats roaming in the project simulation, as shared during development](/public/media/shipwrights/boat-swimming-discord.png)
+<img src="/public/media/shipwrights/boat-swimming-discord.png" alt="Development screenshot of boats moving through the project simulation." width="774" height="538">
 
 ## Poster
 
-![Shipyard exhibition poster iteration](/public/media/shipwrights/shipyard-poster-iteration.png)
+<img src="/public/media/shipwrights/shipyard-poster-iteration.png" alt="Poster design iteration for the Shipyard exhibition." width="1230" height="262">
 
 [View or download the exhibition poster](/public/media/shipwrights/shipyard-poster.pdf).
 
