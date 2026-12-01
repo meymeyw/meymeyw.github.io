@@ -500,6 +500,14 @@ a[href] {
   white-space: nowrap;
 }
 
+.ordinal-suffix {
+  margin-left: 1px;
+  color: var(--muted);
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: super;
+}
+
 .site-footer {
   flex: 0 0 auto;
   display: flex;

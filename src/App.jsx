@@ -20,13 +20,6 @@ function readSavedTheme() {
   return saved === 'light' || saved === 'dark' ? saved : 'dark'
 }
 
-var t = setInterval(function() {
-    if (window.goatcounter && window.goatcounter.visit_count) {
-        clearInterval(t)
-        window.goatcounter.visit_count({append: 'body'})
-    }
-}, 100)
-
 function ProjectDialog({ project, onClose }) {
   const dialogRef = useRef(null)
 
@@ -91,11 +84,20 @@ function ProjectActions({ project }) {
   )
 }
 
+function ordinalSuffix(number) {
+  const lastTwoDigits = number % 100
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 13) return 'th'
+
+  return { 1: 'st', 2: 'nd', 3: 'rd' }[number % 10] || 'th'
+}
+
 function App() {
   const [activeTag, setActiveTag] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
   const [projectView, setProjectView] = useState('cards')
   const [theme] = useState(readSavedTheme)
+  const [visitorCount, setVisitorCount] = useState(null)
   const tags = useMemo(() => ['All', ...new Set(projects.flatMap(({ tags: itemTags }) => itemTags))], [])
   const filteredProjects = activeTag === 'All'
     ? projects
@@ -106,6 +108,20 @@ function App() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#233329' : '#b6c197')
     localStorage.setItem('works-theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('https://meymeyw.goatcounter.com/counter//.json').then((response) => {
+        if (!response.ok) throw new Error('Could not load visitor count')
+        return response.json()
+      }).then(({ count }) => {
+        if (!cancelled) setVisitorCount(Number(String(count).replace(/\D/g, '')))
+      }).catch(() => {
+        if (!cancelled) setVisitorCount(null)
+      })
+
+    return () => { cancelled = true }
+  }, [])
 
   return (
     <div className="page-shell">
@@ -195,9 +211,12 @@ function App() {
       <footer className="site-footer">
         <span>Meya Wikner :)</span>
         <span>
-          <script data-goatcounter="https://meymeyw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-          <a href="mailto:meya.wikner@gmail.com">Say hello ↗</a>
+          Welcome, you&apos;re the{' '} {
+            visitorCount === null ? '…'
+            : <>{visitorCount}<sup className="ordinal-suffix">{ordinalSuffix(visitorCount)}</sup></>
+          } {' '} to swing by!
         </span>
+        <a href="mailto:meya.wikner@gmail.com">Say hello ↗</a>
       </footer>
       <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
