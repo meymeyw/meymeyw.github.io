@@ -20,6 +20,13 @@ function readSavedTheme() {
   return saved === 'light' || saved === 'dark' ? saved : 'dark'
 }
 
+var t = setInterval(function() {
+    if (window.goatcounter && window.goatcounter.visit_count) {
+        clearInterval(t)
+        window.goatcounter.visit_count({append: 'body'})
+    }
+}, 100)
+
 function ProjectDialog({ project, onClose }) {
   const dialogRef = useRef(null)
 
@@ -185,7 +192,13 @@ function App() {
           </div>
       </main>
 
-      <footer className="site-footer"><span>Meya Wikner :)</span><a href="mailto:meya.wikner@gmail.com">Say hello ↗</a></footer>
+      <footer className="site-footer">
+        <span>Meya Wikner :)</span>
+        <span>
+          <script data-goatcounter="https://meymeyw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+          <a href="mailto:meya.wikner@gmail.com">Say hello ↗</a>
+        </span>
+      </footer>
       <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   )
